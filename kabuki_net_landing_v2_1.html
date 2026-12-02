@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<meta name="description" content="KABUKI_NET — подпольный хаб кибердек, демонов и цифровых конструктов Найт-Сити.">
+<title>KABUKI_NET — Пробей любое ICE</title>
+<style>
+:root{
+  --bg:#0a0a0c;--panel:#111318;--panel2:#171a20;--green:#00ff66;--cyan:#00f0ff;
+  --pink:#ff0055;--text:#f1f4f5;--muted:#929aa5;--line:rgba(0,240,255,.25);
+  --font: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;--cut:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px);mix-blend-mode:screen}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+::selection{background:var(--green);color:#000}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+section{padding:92px 0;position:relative}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:800}
+.section-title{font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.04em;margin:12px 0 16px;text-transform:uppercase}
+.section-lead{color:var(--muted);max-width:650px;margin:0 0 38px}
+.jp-mark{position:absolute;right:4%;top:22px;font-size:clamp(4rem,12vw,9rem);font-weight:900;color:rgba(0,240,255,.035);writing-mode:vertical-rl;pointer-events:none;user-select:none}
+.site-header{height:76px;position:fixed;inset:0 0 auto;z-index:20;background:rgba(10,10,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,240,255,.18)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:1.25rem;letter-spacing:.08em;font-weight:900;white-space:nowrap}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#c8cbd0;transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn,.menu-toggle{border:1px solid var(--line);background:transparent;color:var(--cyan);width:40px;height:40px;display:grid;place-items:center;position:relative}
+.cart-count{position:absolute;right:-5px;top:-6px;background:var(--pink);color:white;border-radius:50%;font-size:.65rem;min-width:17px;height:17px;display:grid;place-items:center}
+.menu-toggle{display:none;font-size:1.3rem}
+.hero{min-height:100svh;padding:150px 0 70px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,rgba(0,240,255,.1),transparent 38%),radial-gradient(ellipse at 10% 75%,rgba(255,0,85,.08),transparent 35%)}
+.hero:after{content:"";position:absolute;right:-8%;top:15%;width:min(55vw,650px);aspect-ratio:1;border:1px solid rgba(0,240,255,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(0,240,255,.025),0 0 0 85px rgba(0,240,255,.02);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.8rem,7vw,6.1rem);line-height:.91;letter-spacing:-.06em;text-transform:uppercase;margin:18px 0 24px;max-width:760px}
+.glow{color:var(--green);text-shadow:0 0 18px rgba(0,255,102,.28)}
+.hero p{max-width:580px;color:#aeb5bf;font-size:1.06rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border:1px solid var(--green);background:var(--green);color:#050807;font-weight:900;text-transform:uppercase;letter-spacing:.07em;clip-path:var(--cut);transition:transform .2s,box-shadow .2s,background .2s;animation:lamp 3s infinite}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(0,255,102,.35)}
+.btn.secondary{background:transparent;color:var(--cyan);border-color:var(--cyan);animation:none}
+.btn.secondary:hover{background:var(--cyan);color:#000;box-shadow:0 0 20px rgba(0,240,255,.3)}
+@keyframes lamp{0%,100%{box-shadow:0 0 0 rgba(0,255,102,0)}50%{box-shadow:0 0 14px rgba(0,255,102,.16)}}
+.alert{border-left:3px solid var(--pink);background:rgba(255,0,85,.08);padding:13px 16px;color:#ffb5ca;font-size:.88rem;max-width:650px}
+.alert strong{color:var(--pink)}
+.hero-visual{min-height:400px;display:grid;place-items:center;position:relative}
+.deck-art{width:min(100%,430px);aspect-ratio:1/1.05;position:relative;display:grid;place-items:center;transform:rotate(-5deg)}
+.deck-art:before{content:"";position:absolute;inset:9%;background:linear-gradient(135deg,#202832,#090b10 45%,#19242b);clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%);border:1px solid var(--cyan);box-shadow:inset 0 0 40px rgba(0,240,255,.1),0 0 35px rgba(0,240,255,.16)}
+.deck-inner{position:relative;width:66%;aspect-ratio:1;border:2px solid var(--green);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 28px rgba(0,255,102,.18)}
+.deck-inner:before,.deck-inner:after{content:"";position:absolute;background:var(--green);opacity:.6}
+.deck-inner:before{width:140%;height:1px}.deck-inner:after{height:140%;width:1px}
+.deck-core{transform:rotate(-45deg);text-align:center;z-index:1}
+.deck-core .kanji{font-size:5rem;color:var(--cyan);line-height:1;text-shadow:0 0 22px rgba(0,240,255,.5)}
+.deck-core small{display:block;letter-spacing:.3em;color:var(--green);font-weight:bold}
+.visual-tag{position:absolute;padding:8px 12px;background:#0b1015;border:1px solid var(--cyan);color:var(--cyan);font-size:.7rem;letter-spacing:.13em}
+.tag-a{top:12%;right:0}.tag-b{bottom:14%;left:0;border-color:var(--pink);color:var(--pink)}
+.metrics{display:flex;gap:30px;margin-top:30px}.metric strong{display:block;color:var(--cyan);font-size:1.4rem}.metric span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.catalog{background:linear-gradient(180deg,#0a0a0c,#0d1014 50%,#0a0a0c)}
+.category-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:transparent;border:1px solid #353b44;color:#9ba3ad;padding:10px 15px;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em}
+.tab.active,.tab:hover{border-color:var(--green);color:var(--green);background:rgba(0,255,102,.06)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card{background:var(--panel);border:1px solid #272e36;clip-path:var(--cut);padding:15px;position:relative;transition:transform .25s,border-color .25s,filter .25s;min-width:0}
+.product-card:hover{transform:translateY(-6px) scale(1.015);border-color:var(--cyan);filter:drop-shadow(0 0 12px rgba(0,240,255,.18))}
+.product-card[hidden]{display:none}
+.product-art{height:165px;background:radial-gradient(circle at 50% 50%,rgba(0,240,255,.14),transparent 52%),linear-gradient(135deg,#171d24,#0c0e12);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid rgba(0,240,255,.12);margin-bottom:17px}
+.product-art:before{content:"";position:absolute;width:105px;height:105px;border:1px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 25px rgba(0,240,255,.18)}
+.product-art:after{content:"";position:absolute;width:150px;height:1px;background:var(--pink);transform:rotate(-35deg)}
+.product-art span{font-size:2.5rem;z-index:1;color:var(--green);text-shadow:0 0 18px rgba(0,255,102,.35)}
+.product-type{font-size:.66rem;color:var(--pink);text-transform:uppercase;letter-spacing:.18em}
+.product-card h3{font-size:1.15rem;line-height:1.2;margin:8px 0}
+.specs{font-size:.78rem;color:var(--muted);min-height:43px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:17px 0}
+.old-price{color:#727984;text-decoration:line-through;font-size:.88rem}
+.new-price{font-size:1.5rem;font-weight:900;color:var(--green)}
+.buy-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.discount{font-size:.68rem;color:var(--pink);border:1px solid rgba(255,0,85,.5);padding:4px 7px}
+.buy-btn{background:transparent;color:var(--green);border:1px solid var(--green);padding:9px 13px;font-size:.72rem;text-transform:uppercase;font-weight:bold}
+.buy-btn:hover{background:var(--green);color:#000}
+.empty-state{display:none;color:var(--muted);padding:24px;border:1px dashed #3b424c}
+.bonus{overflow:hidden;background:linear-gradient(120deg,rgba(0,255,102,.07),transparent 50%),#0c0e12}
+.bonus-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+.bonus-copy p{color:var(--muted)}
+.cash-chip{margin:24px 0;padding:18px;border:1px solid var(--green);background:rgba(0,255,102,.04);display:flex;align-items:center;gap:16px;max-width:350px;clip-path:var(--cut)}
+.coin{width:58px;height:58px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:1.3rem;box-shadow:0 0 20px rgba(0,255,102,.14)}
+.cash-chip strong{display:block;font-size:1.8rem;color:var(--green);line-height:1.1}
+.cash-chip small{color:var(--muted)}
+.levels{display:grid;gap:12px}
+.level{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;padding:17px;background:#12161c;border:1px solid #282f38;position:relative}
+.level:nth-child(2){border-color:rgba(0,240,255,.4)}.level:nth-child(3){border-color:rgba(255,0,85,.5)}
+.level-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);font-size:1.3rem}
+.level:nth-child(2) .level-icon{border-color:var(--cyan);color:var(--cyan)}.level:nth-child(3) .level-icon{border-color:var(--pink);color:var(--pink)}
+.level h3{margin:0;font-size:1rem;text-transform:uppercase}.level p{margin:2px 0 0;color:var(--muted);font-size:.8rem}.level b{font-size:.82rem;color:var(--green)}
+.about-grid{display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:center}
+.terminal{background:#080b0d;border:1px solid rgba(0,255,102,.35);padding:24px;box-shadow:0 0 35px rgba(0,255,102,.04);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;position:relative}
+.terminal-top{display:flex;gap:7px;padding-bottom:15px;border-bottom:1px solid #26332c;margin-bottom:18px}
+.terminal-top i{width:9px;height:9px;border-radius:50%;background:var(--pink)}.terminal-top i:nth-child(2){background:#ffcc00}.terminal-top i:nth-child(3){background:var(--green)}
+.terminal p{font-size:.88rem;color:#b4c2b9}.terminal .prompt{color:var(--green)}.terminal .highlight{color:var(--cyan)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{padding:20px;background:var(--panel);border:1px solid #272e36}.stat-box strong{font-size:2rem;color:var(--cyan);display:block}.stat-box span{font-size:.75rem;color:var(--muted);text-transform:uppercase}
+.promos{background:radial-gradient(ellipse at 80% 20%,rgba(255,0,85,.08),transparent 40%),#0d0f13}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.promo-card{padding:23px;background:linear-gradient(145deg,#171a21,#0e1014);border:1px solid #34303a;position:relative;overflow:hidden}
+.promo-card:after{content:"SALE";position:absolute;right:-18px;top:22px;transform:rotate(35deg);background:var(--pink);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.14em;padding:4px 25px}
+.promo-label{font-size:.7rem;letter-spacing:.16em;color:var(--pink);text-transform:uppercase}
+.promo-card h3{font-size:1.25rem;line-height:1.15;margin:13px 0}.promo-card p{color:var(--muted);font-size:.87rem;min-height:54px}
+.promo-discount{font-size:2rem;font-weight:900;color:var(--green);text-shadow:0 0 18px rgba(0,255,102,.15)}
+.countdown{display:flex;gap:7px;margin:16px 0 20px}
+.time-unit{background:#080a0d;border:1px solid #30363f;padding:8px 10px;min-width:53px;text-align:center}
+.time-unit strong{display:block;color:var(--cyan);font-size:1.1rem}.time-unit small{font-size:.6rem;color:var(--muted);text-transform:uppercase}
+.promo-card .btn{width:100%;font-size:.75rem;padding:12px}
+.contacts-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px}
+.map-panel{min-height:360px;background-color:#0b1115;background-image:linear-gradient(rgba(0,240,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.12) 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,rgba(0,255,102,.13),transparent 55%);background-size:28px 28px,28px 28px,100% 100%;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:23px;position:relative;overflow:hidden}
+.map-panel:before{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,0,85,.4);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 25px rgba(255,0,85,.04),0 0 0 60px rgba(0,240,255,.03)}
+.map-top,.map-bottom{position:relative;z-index:1}.map-top{display:flex;justify-content:space-between;color:var(--cyan);font-size:.7rem;letter-spacing:.1em}.map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.8rem;color:var(--pink);text-shadow:0 0 20px var(--pink);z-index:1}
+.map-bottom strong{display:block;font-size:1.05rem}.map-bottom span{color:var(--muted);font-size:.8rem}
+.contact-info{margin-top:20px;display:grid;gap:10px}.contact-info a{color:var(--cyan)}.contact-info div{color:var(--muted);font-size:.88rem}
+.contact-form{padding:25px;background:var(--panel);border:1px solid #2a3038;clip-path:var(--cut)}
+.contact-form h3{margin:0 0 6px;text-transform:uppercase;font-size:1.4rem}.contact-form>p{margin:0 0 22px;color:var(--muted);font-size:.85rem}
+.field{margin-bottom:15px}.field label{display:block;font-size:.72rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.field input,.field textarea{width:100%;background:#080a0d;border:1px solid #333b45;color:var(--text);padding:12px;outline:none;border-radius:0}
+.field input:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,255,102,.08)}
+.field textarea{min-height:115px;resize:vertical}.form-status{min-height:24px;color:var(--green);font-size:.83rem;margin-top:12px}
+footer{border-top:1px solid #252b32;padding:25px 0;background:#070809}
+.footer-row{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.footer-row p{margin:0;color:var(--muted);font-size:.75rem}.footer-mark{color:var(--pink);font-size:.75rem;letter-spacing:.1em}
+.toast{position:fixed;right:20px;bottom:20px;z-index:50;max-width:330px;padding:14px 18px;background:#10171a;border:1px solid var(--green);color:var(--text);box-shadow:0 0 25px rgba(0,255,102,.15);transform:translateY(150%);opacity:0;transition:.3s}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:900px){
+ .nav-links{gap:13px}.nav-links a{font-size:.7rem}.hero-grid{gap:20px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bonus-layout,.about-grid{grid-template-columns:1fr 1fr;gap:25px}.promo-grid{grid-template-columns:1fr 1fr}.promo-card:last-child{grid-column:span 2}
+}
+@media(max-width:700px){
+ .wrap{width:min(100% - 30px,560px)}section{padding:70px 0}.site-header{height:68px}.logo{font-size:1.05rem}.menu-toggle{display:grid}
+ .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:rgba(10,10,12,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid #222831;font-size:.82rem}
+ .hero{padding-top:120px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.8rem,13vw,4.7rem)}.hero-visual{min-height:300px;margin-top:5px}.deck-art{max-width:330px}
+ .metrics{gap:20px}.metric strong{font-size:1.2rem}.product-grid{grid-template-columns:1fr}.product-art{height:190px}
+ .bonus-layout,.about-grid,.contacts-grid{grid-template-columns:1fr}.about-stats{order:-1}.promo-grid{grid-template-columns:1fr}.promo-card:last-child{grid-column:auto}
+ .jp-mark{right:0;top:10px}.level{grid-template-columns:44px 1fr;gap:12px}.level-icon{width:40px;height:40px}.level>b{grid-column:2}
+ .footer-row{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* ===== V2: punk + chips + skills ===== */
+:root{--yel:#ffe600;--ink:#0c0b0d;--mark:"Permanent Marker","Marker Felt",Impact,sans-serif;--type:"Special Elite","Courier New",monospace}
+body{background:#0c0b0d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.punk-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/9px 9px}
+.punk-bg b{position:absolute;font-family:var(--mark);font-weight:400;line-height:.9;white-space:nowrap;user-select:none}
+.g1{left:-2%;top:18%;font-size:clamp(5rem,16vw,14rem);color:rgba(255,230,0,.06);transform:rotate(-8deg)}
+.g2{right:2%;top:52%;font-size:clamp(3rem,9vw,8rem);color:rgba(255,0,85,.07);transform:rotate(6deg);text-align:right}
+.g3{left:6%;bottom:4%;font-size:clamp(6rem,18vw,15rem);color:rgba(0,255,102,.05)}
+.g4{right:-3%;top:4%;font-size:clamp(3rem,8vw,7rem);color:rgba(0,240,255,.05);transform:rotate(-4deg)}
+main,footer,.site-header{position:relative;z-index:1}.site-header{position:fixed;z-index:20;border-bottom:3px solid var(--yel);background:rgba(12,11,13,.93)}
+.logo{font-family:var(--mark);font-weight:400;font-size:1.5rem;transform:rotate(-2deg);letter-spacing:.02em}.logo span{color:var(--yel)}
+.eyebrow{font-family:var(--type);color:var(--yel);letter-spacing:.12em;text-transform:none;font-size:.85rem}
+.section-title,.hero h1{font-family:var(--mark);font-weight:400;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1{line-height:1}.glow{color:#0c0b0d;background:var(--yel);padding:0 .14em;text-shadow:none;display:inline-block;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--pink)}
+.hero p,.section-lead,.specs{font-family:var(--type)}
+.btn{clip-path:none;background:var(--yel);border:3px solid #000;color:#000;box-shadow:5px 5px 0 var(--pink);transform:rotate(-1deg);animation:none;font-weight:900}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:8px 8px 0 var(--pink)}
+.btn.secondary{background:transparent;color:var(--yel);border-color:var(--yel);box-shadow:5px 5px 0 #000}.btn.secondary:hover{background:var(--yel);color:#000}
+.alert{background:#000;border:2px dashed var(--pink);border-left-width:6px;font-family:var(--type);transform:rotate(.6deg)}
+.hero{background:radial-gradient(ellipse at 75% 45%,rgba(0,255,102,.1),transparent 40%),radial-gradient(ellipse at 10% 80%,rgba(255,0,85,.12),transparent 38%)}
+.hero:after{border:3px dashed rgba(255,230,0,.2);box-shadow:none}
+/* hero art */
+.deck-art{aspect-ratio:1;transform:rotate(-4deg);display:block}.deck-art:before{display:none}
+.deck-art>.chip{width:84%;position:absolute;left:8%;top:6%;filter:drop-shadow(0 0 22px rgba(0,255,102,.45));animation:glitch 5s infinite steps(1)}
+.mini-ssd{position:absolute;width:74%;right:-6%;bottom:6%;transform:rotate(8deg);filter:drop-shadow(8px 8px 0 #000)}
+.visual-tag{background:var(--yel);color:#000;border:2px solid #000;font-family:var(--type);font-weight:bold;transform:rotate(3deg);box-shadow:3px 3px 0 #000}.tag-b{background:var(--pink);color:#fff;transform:rotate(-5deg)}
+@keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(-5px,2px) skewX(-4deg)}95%{transform:translate(6px,-2px)}97%{transform:none}}
+.led{animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.2}}
+/* ticker + torn edges */
+.ticker{position:relative;z-index:2;overflow:hidden;background:var(--yel);color:#000;border-block:3px solid #000;transform:rotate(-1deg) scale(1.02);margin:-14px 0 0}
+.ticker-track{display:flex;gap:28px;width:max-content;padding:9px 0;font-family:var(--mark);font-size:1.3rem;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+main>section+section:before{content:"";position:absolute;left:0;right:0;top:-12px;height:24px;background:#141116;clip-path:polygon(0 60%,4% 20%,9% 70%,15% 30%,22% 80%,29% 25%,36% 65%,44% 15%,52% 75%,60% 30%,68% 80%,75% 20%,83% 70%,90% 25%,96% 65%,100% 35%,100% 100%,0 100%)}
+.catalog,.bonus,.promos{background:rgba(20,17,22,.82)}
+/* cards */
+.product-card{clip-path:none;background:#141116;border:3px solid #000;box-shadow:6px 6px 0 rgba(255,230,0,.85);margin-top:10px}
+.product-card:nth-child(odd){transform:rotate(-.6deg)}.product-card:nth-child(even){transform:rotate(.5deg)}
+.product-card:before{content:"";position:absolute;top:-12px;left:42%;width:84px;height:22px;background:rgba(255,230,0,.8);transform:rotate(-4deg);z-index:2}
+.product-card:hover{transform:translate(-3px,-5px) rotate(0);box-shadow:10px 10px 0 var(--pink);filter:none;border-color:#000}
+.tab{font-family:var(--type);border:2px solid #555}.tab.active,.tab:hover{background:var(--yel);color:#000;border-color:#000;box-shadow:3px 3px 0 var(--pink)}
+.product-type{font-family:var(--type);color:var(--yel)}.new-price{color:var(--yel)}.buy-btn{color:#000;background:var(--yel);border:2px solid #000;box-shadow:3px 3px 0 var(--pink)}.buy-btn:hover{background:var(--green)}
+.discount{background:var(--pink);color:#fff;border:0;transform:rotate(-4deg)}
+.product-art{height:200px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 14px),#0a0c10;border:2px solid #000;box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
+.product-art:before,.product-art:after{display:none}
+.product-art .chip{width:78%;filter:drop-shadow(0 0 14px var(--c));transition:transform .3s}.product-art .ssd{width:92%;filter:drop-shadow(0 0 14px var(--c));transform:rotate(-6deg);transition:transform .3s}
+.product-card:hover .chip{transform:scale(1.07) rotate(3deg)}.product-card:hover .ssd{transform:rotate(0) scale(1.06)}
+/* game-like skills */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.skill{width:100%;height:100%;position:relative;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;padding:12px 12px 12px 8px;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%)}
+.skill .rar{position:absolute;left:8px;top:6px;font:700 .58rem var(--type);color:var(--c);letter-spacing:.14em}
+.skill .lvl{position:absolute;right:8px;top:6px;font:700 .62rem var(--type);background:var(--c);color:#000;padding:1px 6px}
+.skill .cd{position:absolute;right:8px;bottom:6px;font:.62rem var(--type);color:var(--muted)}
+.hex{position:relative;width:88px;height:88px;display:grid;place-items:center;color:var(--c);margin-top:8px}
+.hex:before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.hex:after{content:"";position:absolute;inset:3px;background:#0a0c10;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.hex svg{position:relative;z-index:2;width:42px;height:42px;filter:drop-shadow(0 0 7px var(--c))}
+.ring{position:absolute;inset:-7px;border-radius:50%;z-index:1;background:conic-gradient(from var(--a),var(--c) 0 25%,transparent 25% 100%);-webkit-mask:radial-gradient(circle,transparent 59%,#000 61%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 59%,#000 61%,#000 66%,transparent 68%);animation:cd 3s linear infinite}
+@keyframes cd{to{--a:360deg}}
+.bars{display:grid;gap:7px;margin-top:14px}.bars i{display:block;height:9px;background:#1d1a20;border:1px solid #000;position:relative}
+.bars i:before{content:"";position:absolute;inset:0;width:var(--v);background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 7px)}
+.bars b{position:absolute;left:4px;top:-1px;font:700 .5rem/9px var(--type);color:#fff;mix-blend-mode:difference}
+.terminal{border:3px solid #000;box-shadow:7px 7px 0 var(--green);background:#050706}.promo-card,.stat-box,.level{border:3px solid #000;box-shadow:5px 5px 0 rgba(255,0,85,.7)}.contact-form{clip-path:none;border:3px solid #000;box-shadow:6px 6px 0 var(--yel)}
+.promo-discount{font-family:var(--mark);color:var(--yel);text-shadow:none;font-weight:400;font-size:2.6rem}
+@media(max-width:700px){.skill{grid-template-columns:90px 1fr}.ticker-track{font-size:1.1rem}.product-card:nth-child(n){transform:none}}
+
+/* ===== V3: SSD / USB / quickhacks ===== */
+.deck-art>.ssd{width:92%;position:absolute;left:0;top:10%;filter:drop-shadow(0 0 22px rgba(0,255,102,.45));animation:glitch 5s infinite steps(1)}
+.mini-ssd{width:70%}.mini-ssd .usb{width:100%}
+.product-art .ssd,.product-art .usb{width:92%;transform:rotate(-5deg);filter:drop-shadow(0 0 14px var(--c));transition:transform .3s}
+.product-card:hover .usb,.product-card:hover .ssd{transform:rotate(0) scale(1.06)}
+.qh{width:100%;height:100%;display:grid;place-items:center;position:relative;color:var(--c)}
+.qh-frame{position:relative;width:128px;height:128px;display:grid;place-items:center;background:linear-gradient(145deg,#2a0a12,#0a0508);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);outline:2px solid var(--c);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 5px var(--c),inset 0 0 36px color-mix(in srgb,var(--c) 40%,transparent)}
+.qh-frame:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.35) 3px 4px);z-index:3}
+.qh-scan{position:absolute;left:0;right:0;height:18px;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 45%,transparent),transparent);animation:scan 2.6s linear infinite;z-index:2}
+@keyframes scan{from{top:-20px}to{top:128px}}
+.gl{position:absolute;width:70px;height:70px;mix-blend-mode:screen}.gl:last-of-type{filter:drop-shadow(0 0 6px var(--c))}
+.qh-ram{position:absolute;right:6px;bottom:6px;z-index:4;background:#000;border:1px solid var(--c);padding:1px 6px;font:900 1rem var(--type);line-height:1;text-align:center}.qh-ram small{display:block;font-size:.44rem;letter-spacing:.14em}
+.qh-rar{position:absolute;left:10px;top:8px;font:700 .58rem var(--type);letter-spacing:.14em}.qh-lvl{position:absolute;right:10px;top:8px;font:700 .62rem var(--type);background:var(--c);color:#000;padding:1px 6px}
+.qh-cd{position:absolute;left:10px;bottom:8px;font:.6rem var(--type);color:var(--muted)}
+.product-card:hover .gl:first-of-type{animation:rgb .4s steps(2) 2}@keyframes rgb{50%{transform:translate(-6px,2px)}}
+
+</style>
+</head>
+<body>
+<div class="punk-bg" aria-hidden="true"><b class="g1">NO FUTURE</b><b class="g2">ВЗЛОМАЙ<br>СИСТЕМУ</b><b class="g3">Ⓐ</b><b class="g4">ICE KILLS</b></div>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Основная навигация">
+    <a class="logo" href="#home" aria-label="KABUKI_NET — на главную">KABUKI<span>_NET</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#catalog">Каталог</a><a href="#bonus">Бонусы</a><a href="#about">О хабе</a><a href="#promos">Офферы</a><a href="#contacts">Связь</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartButton" aria-label="Открыть корзину" title="Корзина">▣<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn" id="profileButton" aria-label="Профиль" title="Профиль">◉</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">// Добро пожаловать в подполье • Кабуки, Найт-Сити</div>
+      <h1>Пробей любое <span class="glow">ICE.</span><br>Твой проводник в глубокий нетраннинг</h1>
+      <p>SSD и флешки с чёрного рынка, боевые демоны и конструкты легенд Найт-Сити — Смешер, Капри, Джонни. Собрано в подворотне, проверено на улице, без корпоративной маркировки.</p>
+      <div class="hero-actions"><a class="btn" href="#catalog">Вход в Сеть <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#promos">Горящие офферы</a></div>
+      <div class="alert"><strong>ВНИМАНИЕ:</strong> Синдикат дает скидку 15% на первый имплант данных при покупке деки до конца цикла!</div>
+      <div class="metrics"><div class="metric"><strong>5%</strong><span>Кэшбэк в ed</span></div><div class="metric"><strong>24/7</strong><span>На связи с фиксером</span></div><div class="metric"><strong>100%</strong><span>Уличный допуск</span></div></div>
+    </div>
+    <div class="hero-visual" aria-label="Футуристическая иллюстрация кибердеки">
+      <div class="deck-art"><svg class="ssd" viewBox="0 0 260 130" style="--c:#00ff66" aria-hidden="true"><polygon points="10,26 196,26 212,40 250,40 250,100 212,100 196,112 10,112" fill="#0b0e13" stroke="#00ff66" stroke-width="2"/><path d="M70 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M83 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M96 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M109 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M122 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M135 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M148 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M161 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M174 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><polygon points="22,38 60,38 52,100 22,100" fill="#05070a" stroke="#00ff66" opacity=".9"/><text x="37" y="72" text-anchor="middle" font-size="9" font-weight="900" fill="#00ff66" font-family="monospace" transform="rotate(-90 37 72)">KABUKI</text><rect x="128" y="46" width="62" height="38" fill="#000" stroke="#00ff66"/><text x="159" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#00ff66" font-family="monospace">NETRUNNER</text><rect x="128" y="92" width="62" height="4" fill="#00ff66" class="led"/><rect x="214" y="50" width="3" height="30" fill="#d8b24a"/><rect x="220" y="50" width="3" height="30" fill="#d8b24a"/><rect x="226" y="50" width="3" height="30" fill="#d8b24a"/><rect x="232" y="50" width="3" height="30" fill="#d8b24a"/><rect x="238" y="50" width="3" height="30" fill="#d8b24a"/><rect x="244" y="50" width="3" height="30" fill="#d8b24a"/></svg><div class="mini-ssd"><svg class="usb" viewBox="0 0 260 110" style="--c:#ff2a2a" aria-hidden="true"><rect x="6" y="34" width="62" height="42" fill="#9aa3ad" stroke="#222" stroke-width="2"/><rect x="14" y="42" width="14" height="10" fill="#1a1d22"/><rect x="14" y="58" width="14" height="10" fill="#1a1d22"/><rect x="40" y="44" width="20" height="22" fill="#2a2f36"/><polygon points="68,26 206,18 244,34 244,78 206,94 68,84" fill="#0b0e13" stroke="#ff2a2a" stroke-width="2"/><path d="M80 36h110l14 10M80 74h100l14-8" fill="none" stroke="#ff2a2a" opacity=".5"/><rect x="92" y="42" width="62" height="26" fill="#ff2a2a" fill-opacity=".14" stroke="#ff2a2a"/><text x="123" y="59" text-anchor="middle" font-size="11" font-weight="900" fill="#ff2a2a" font-family="monospace">SMASHER</text><text x="160" y="50" font-size="6" fill="#ff2a2a" font-family="monospace">NC-LEGEND</text><circle cx="188" cy="56" r="7" fill="#ff2a2a" class="led"/><circle cx="228" cy="56" r="6" fill="#050607" stroke="#666"/></svg></div><span class="visual-tag tag-a">ICE // BREAKER</span><span class="visual-tag tag-b">浪人 • MK.V</span></div>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NO FUTURE</span><span>★</span><span>ПРОБЕЙ ICE</span><span>★</span><span>КОРПОРАЦИИ — В ЛИЗИНГ</span><span>★</span><span>ВЗЛОМАЙ СИСТЕМУ</span><span>★</span><span>NO FUTURE</span><span>★</span><span>ПРОБЕЙ ICE</span><span>★</span><span>КОРПОРАЦИИ — В ЛИЗИНГ</span><span>★</span><span>ВЗЛОМАЙ СИСТЕМУ</span><span>★</span></div></div>
+<section class="catalog" id="catalog">
+ <div class="jp-mark">電脳市場</div><div class="wrap">
+  <div class="eyebrow">// Подбор снаряжения</div><h2 class="section-title">Каталог <span class="glow">железа</span> и софта</h2>
+  <p class="section-lead">Деки — футуристичные SSD, конструкты — флешки с чужими личностями, скрипты — квикхаки с ценой в RAM и откатом. Выбирай под свой стиль взлома.</p>
+  <div class="category-tabs" role="group" aria-label="Фильтр товаров">
+    <button class="tab active" data-filter="all" aria-pressed="true">Всё снаряжение</button><button class="tab" data-filter="deck" aria-pressed="false">Кибердеки</button><button class="tab" data-filter="script" aria-pressed="false">Скрипты / Демоны</button><button class="tab" data-filter="construct" aria-pressed="false">Конструкты</button>
+  </div>
+  <div class="product-grid" id="productGrid"><article class="product-card" data-category="deck" data-name="Fuyutsui Electronics Mk.V" data-price="84915"><div class="product-art deck"><svg class="ssd" viewBox="0 0 260 130" style="--c:#00ff66" aria-hidden="true"><polygon points="10,26 196,26 212,40 250,40 250,100 212,100 196,112 10,112" fill="#0b0e13" stroke="#00ff66" stroke-width="2"/><path d="M70 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M83 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M96 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M109 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M122 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M135 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M148 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M161 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><path d="M174 30l-10 62h6l10-62z" fill="#00ff66" fill-opacity=".16"/><polygon points="22,38 60,38 52,100 22,100" fill="#05070a" stroke="#00ff66" opacity=".9"/><text x="37" y="72" text-anchor="middle" font-size="9" font-weight="900" fill="#00ff66" font-family="monospace" transform="rotate(-90 37 72)">FUYUTSUI</text><rect x="128" y="46" width="62" height="38" fill="#000" stroke="#00ff66"/><text x="159" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#00ff66" font-family="monospace">MK.V</text><rect x="128" y="92" width="62" height="4" fill="#00ff66" class="led"/><rect x="214" y="50" width="3" height="30" fill="#d8b24a"/><rect x="220" y="50" width="3" height="30" fill="#d8b24a"/><rect x="226" y="50" width="3" height="30" fill="#d8b24a"/><rect x="232" y="50" width="3" height="30" fill="#d8b24a"/><rect x="238" y="50" width="3" height="30" fill="#d8b24a"/><rect x="244" y="50" width="3" height="30" fill="#d8b24a"/></svg></div><div class="product-type">Кибердека / SSD «Стелс»</div><h3>Fuyutsui Electronics Mk.V</h3><div class="specs">RAM 12 • Буфер 8 • 4 слота быстрого доступа</div><div class="price-row"><span class="old-price">99 900 ed</span><span class="new-price">84 915 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="deck" data-name="Arasaka Cyber-Shogun" data-price="127500"><div class="product-art deck"><svg class="ssd" viewBox="0 0 260 130" style="--c:#ff0055" aria-hidden="true"><polygon points="10,26 196,26 212,40 250,40 250,100 212,100 196,112 10,112" fill="#0b0e13" stroke="#ff0055" stroke-width="2"/><path d="M70 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M83 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M96 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M109 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M122 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M135 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M148 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M161 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><path d="M174 30l-10 62h6l10-62z" fill="#ff0055" fill-opacity=".16"/><polygon points="22,38 60,38 52,100 22,100" fill="#05070a" stroke="#ff0055" opacity=".9"/><text x="37" y="72" text-anchor="middle" font-size="9" font-weight="900" fill="#ff0055" font-family="monospace" transform="rotate(-90 37 72)">ARASAKA</text><rect x="128" y="46" width="62" height="38" fill="#000" stroke="#ff0055"/><text x="159" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#ff0055" font-family="monospace">SHOGUN</text><rect x="128" y="92" width="62" height="4" fill="#ff0055" class="led"/><rect x="214" y="50" width="3" height="30" fill="#d8b24a"/><rect x="220" y="50" width="3" height="30" fill="#d8b24a"/><rect x="226" y="50" width="3" height="30" fill="#d8b24a"/><rect x="232" y="50" width="3" height="30" fill="#d8b24a"/><rect x="238" y="50" width="3" height="30" fill="#d8b24a"/><rect x="244" y="50" width="3" height="30" fill="#d8b24a"/></svg></div><div class="product-type">Кибердека / SSD «Штурм»</div><h3>Arasaka Cyber-Shogun</h3><div class="specs">RAM 16 • Защита ICE • Военный интерфейс</div><div class="price-row"><span class="old-price">150 000 ed</span><span class="new-price">127 500 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="script" data-name="Замыкание (Short Circuit) v4.2" data-price="6800"><div class="product-art script"><div class="qh" style="--c:#00f0ff"><span class="qh-rar">РЕДКИЙ</span><span class="qh-lvl">LVL 4</span><div class="qh-frame"><div class="qh-scan"></div><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(-2px,0)"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#ff2a55" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(2px,0)"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(0px,0)"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="qh-ram"><small>RAM</small>4</span></div><span class="qh-cd">▮▮▮▯ CD 2.4 с</span></div></div><div class="product-type">Демон / боевой скрипт</div><h3>Замыкание (Short Circuit) v4.2</h3><div class="specs">Электроурон • Быстрая загрузка • Версия 4.2</div><div class="price-row"><span class="old-price">8 000 ed</span><span class="new-price">6 800 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="script" data-name="Сброс настроек" data-price="4250"><div class="product-art script"><div class="qh" style="--c:#ff0055"><span class="qh-rar">ЭПИЧЕСКИЙ</span><span class="qh-lvl">LVL 3</span><div class="qh-frame"><div class="qh-scan"></div><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(-2px,0)"><path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.01M15 12h.01M10 17v3M14 17v3"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#ff2a55" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(2px,0)"><path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.01M15 12h.01M10 17v3M14 17v3"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(0px,0)"><path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.01M15 12h.01M10 17v3M14 17v3"/></svg><span class="qh-ram"><small>RAM</small>6</span></div><span class="qh-cd">▮▮▮▯ CD 6.0 с</span></div></div><div class="product-type">Демон / контроль</div><h3>Сброс настроек</h3><div class="specs">Сбой имплантов • Снятие защиты • Тихая сборка</div><div class="price-row"><span class="old-price">5 000 ed</span><span class="new-price">4 250 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="script" data-name="Протокол «Призрак»" data-price="9350"><div class="product-art script"><div class="qh" style="--c:#ffe600"><span class="qh-rar">ЛЕГЕНДАРНЫЙ</span><span class="qh-lvl">LVL 5</span><div class="qh-frame"><div class="qh-scan"></div><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(-2px,0)"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2zM9 11h.01M15 11h.01"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#ff2a55" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(2px,0)"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2zM9 11h.01M15 11h.01"/></svg><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="transform:translate(0px,0)"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2zM9 11h.01M15 11h.01"/></svg><span class="qh-ram"><small>RAM</small>7</span></div><span class="qh-cd">▮▮▮▯ CD 12 с</span></div></div><div class="product-type">Демон / скрытность</div><h3>Протокол «Призрак»</h3><div class="specs">Маскировка следа • Одноразовый ключ • Тихий вход</div><div class="price-row"><span class="old-price">11 000 ed</span><span class="new-price">9 350 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="construct" data-name="Конструкт: Смешер" data-price="49300"><div class="product-art construct"><svg class="usb" viewBox="0 0 260 110" style="--c:#ff2a2a" aria-hidden="true"><rect x="6" y="34" width="62" height="42" fill="#9aa3ad" stroke="#222" stroke-width="2"/><rect x="14" y="42" width="14" height="10" fill="#1a1d22"/><rect x="14" y="58" width="14" height="10" fill="#1a1d22"/><rect x="40" y="44" width="20" height="22" fill="#2a2f36"/><polygon points="68,26 206,18 244,34 244,78 206,94 68,84" fill="#0b0e13" stroke="#ff2a2a" stroke-width="2"/><path d="M80 36h110l14 10M80 74h100l14-8" fill="none" stroke="#ff2a2a" opacity=".5"/><rect x="92" y="42" width="62" height="26" fill="#ff2a2a" fill-opacity=".14" stroke="#ff2a2a"/><text x="123" y="59" text-anchor="middle" font-size="11" font-weight="900" fill="#ff2a2a" font-family="monospace">SMASHER</text><text x="160" y="50" font-size="6" fill="#ff2a2a" font-family="monospace">NC-LEGEND // BORG</text><circle cx="188" cy="56" r="7" fill="#ff2a2a" class="led"/><circle cx="228" cy="56" r="6" fill="#050607" stroke="#666"/></svg></div><div class="product-type">Конструкт / легенда Найт-Сити</div><h3>Конструкт: Смешер</h3><div class="specs">Боевой профиль • Тяжёлый борг • Версия 7.0</div><div class="price-row"><span class="old-price">58 000 ed</span><span class="new-price">49 300 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="construct" data-name="Конструкт: Капри" data-price="26350"><div class="product-art construct"><svg class="usb" viewBox="0 0 260 110" style="--c:#00f0ff" aria-hidden="true"><rect x="6" y="34" width="62" height="42" fill="#9aa3ad" stroke="#222" stroke-width="2"/><rect x="14" y="42" width="14" height="10" fill="#1a1d22"/><rect x="14" y="58" width="14" height="10" fill="#1a1d22"/><rect x="40" y="44" width="20" height="22" fill="#2a2f36"/><polygon points="68,26 206,18 244,34 244,78 206,94 68,84" fill="#0b0e13" stroke="#00f0ff" stroke-width="2"/><path d="M80 36h110l14 10M80 74h100l14-8" fill="none" stroke="#00f0ff" opacity=".5"/><rect x="92" y="42" width="62" height="26" fill="#00f0ff" fill-opacity=".14" stroke="#00f0ff"/><text x="123" y="59" text-anchor="middle" font-size="11" font-weight="900" fill="#00f0ff" font-family="monospace">CAPRI</text><text x="160" y="50" font-size="6" fill="#00f0ff" font-family="monospace">NC-LEGEND // STREET</text><circle cx="188" cy="56" r="7" fill="#00f0ff" class="led"/><circle cx="228" cy="56" r="6" fill="#050607" stroke="#666"/></svg></div><div class="product-type">Конструкт / легенда Найт-Сити</div><h3>Конструкт: Капри</h3><div class="specs">Уличный профиль • Сетевые контакты • Версия 1.3</div><div class="price-row"><span class="old-price">31 000 ed</span><span class="new-price">26 350 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+<article class="product-card" data-category="construct" data-name="Прототип Джонни С." data-price="35700"><div class="product-art construct"><svg class="usb" viewBox="0 0 260 110" style="--c:#ffe600" aria-hidden="true"><rect x="6" y="34" width="62" height="42" fill="#9aa3ad" stroke="#222" stroke-width="2"/><rect x="14" y="42" width="14" height="10" fill="#1a1d22"/><rect x="14" y="58" width="14" height="10" fill="#1a1d22"/><rect x="40" y="44" width="20" height="22" fill="#2a2f36"/><polygon points="68,26 206,18 244,34 244,78 206,94 68,84" fill="#0b0e13" stroke="#ffe600" stroke-width="2"/><path d="M80 36h110l14 10M80 74h100l14-8" fill="none" stroke="#ffe600" opacity=".5"/><rect x="92" y="42" width="62" height="26" fill="#ffe600" fill-opacity=".14" stroke="#ffe600"/><text x="123" y="59" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe600" font-family="monospace">J.SILVER</text><text x="160" y="50" font-size="6" fill="#ffe600" font-family="monospace">ENGRAM // ARCHIVE</text><circle cx="188" cy="56" r="7" fill="#ffe600" class="led"/><circle cx="228" cy="56" r="6" fill="#050607" stroke="#666"/></svg></div><div class="product-type">Конструкт личности / архив</div><h3>Прототип Джонни С.</h3><div class="specs">Архив воспоминаний • Экспериментальный образ</div><div class="price-row"><span class="old-price">42 000 ed</span><span class="new-price">35 700 ed</span></div><div class="buy-row"><span class="discount">−15%</span><button class="buy-btn">Купить +</button></div></article>
+</div><p class="empty-state" id="emptyState">В этой категории пока нет товаров.</p>
+ </div>
+</section>
+<section class="bonus" id="bonus">
+ <div class="jp-mark">報酬</div><div class="wrap bonus-layout">
+  <div class="bonus-copy"><div class="eyebrow">// Система лояльности</div><h2 class="section-title">Кэшбэк <span class="glow">евродолларов</span> (ed)</h2><p>Зарабатывай 5% с каждой транзакции на свой чип. Трать эдди на редкие демоны, скрипты и улучшения деки. Чем выше твоя репутация — тем глубже доступ.</p>
+   <div class="cash-chip"><div class="coin">ed</div><div><strong>+5.0%</strong><small>Возврат с каждой покупки</small></div></div><a class="btn secondary" href="#catalog">Прокачать свой чип ↗</a>
+  </div>
+  <div class="levels"><div class="level"><div class="level-icon">⌁</div><div><h3>Фиксер</h3><p>Первый контакт в подпольной сети</p></div><b>Уровень 01</b></div><div class="level"><div class="level-icon">⌘</div><div><h3>Нетраннер</h3><p>Доступ к редким скриптам и сборкам</p></div><b>Уровень 02</b></div><div class="level"><div class="level-icon">✦</div><div><h3>Легенда Найт-Сити</h3><p>Эксклюзивные офферы и приоритетный доступ</p></div><b>Уровень 03</b></div></div>
+ </div>
+</section>
+<section id="about">
+ <div class="wrap"><div class="eyebrow">// Кто держит канал</div><h2 class="section-title">За линией <span class="glow">корпораций</span></h2><div class="about-grid">
+  <div class="terminal"><div class="terminal-top"><i></i><i></i><i></i></div><p><span class="prompt">root@kabuki-net:~$</span> establish_secure_connection</p><p><span class="highlight">[СОЕДИНЕНИЕ УСТАНОВЛЕНО]</span></p><p>KABUKI_NET — это подпольный хаб в самом сердце Кабуки. Мы собираем деки из оригинальных японских комплектующих, взламываем корпоративные протоколы безопасности и поставляем софт вольным наемникам.</p><p>Наша философия проста: технологии должны работать на тебя, а не на корпорации. Каждая плата проходит проверку, каждый скрипт — тест в полевых условиях.</p><p><span class="prompt">root@kabuki-net:~$</span> <span class="glow">_</span></p></div>
+  <div class="about-stats"><div class="stat-box"><strong>2077</strong><span>Наш цикл</span></div><div class="stat-box"><strong>0 корп.</strong><span>Независимость</span></div><div class="stat-box"><strong>JP</strong><span>Комплектующие</span></div><div class="stat-box"><strong>∞</strong><span>Маршруты в Сеть</span></div></div>
+ </div></div>
+</section>
+<section class="promos" id="promos">
+ <div class="wrap"><div class="eyebrow">// Предложения ограниченного цикла</div><h2 class="section-title">Горящие офферы <span class="glow">рипперов</span></h2><p class="section-lead">Пока канал открыт — забирай комплект по цене ниже рынка. Таймеры показывают демонстрационный цикл акции.</p>
+  <div class="promo-grid">
+   <article class="promo-card"><div class="promo-label">Оффер // 001</div><h3>Пакет «Хакер-Одиночка»</h3><p>Кибердека начального уровня и два проверенных боевых скрипта.</p><div class="promo-discount">−25%</div><div class="countdown" data-hours="11"><div class="time-unit"><strong class="hours">11</strong><small>часов</small></div><div class="time-unit"><strong class="minutes">59</strong><small>минут</small></div><div class="time-unit"><strong class="seconds">59</strong><small>секунд</small></div></div><button class="btn promo-buy">Забрать пакет ↗</button></article>
+   <article class="promo-card"><div class="promo-label">Оффер // 002</div><h3>Протокол «Призрак»</h3><p>Скрытый демон, маскировка сетевого следа и одноразовый ключ.</p><div class="promo-discount">−20%</div><div class="countdown" data-hours="7"><div class="time-unit"><strong class="hours">07</strong><small>часов</small></div><div class="time-unit"><strong class="minutes">59</strong><small>минут</small></div><div class="time-unit"><strong class="seconds">59</strong><small>секунд</small></div></div><button class="btn promo-buy">Забрать пакет ↗</button></article>
+   <article class="promo-card"><div class="promo-label">Оффер // 003</div><h3>«Самурайский апгрейд»</h3><p>Улучшение буфера деки и комплект диагностических утилит.</p><div class="promo-discount">−30%</div><div class="countdown" data-hours="4"><div class="time-unit"><strong class="hours">04</strong><small>часов</small></div><div class="time-unit"><strong class="minutes">59</strong><small>минут</small></div><div class="time-unit"><strong class="seconds">59</strong><small>секунд</small></div></div><button class="btn promo-buy">Забрать пакет ↗</button></article>
+  </div>
+ </div>
+</section>
+<section id="contacts">
+ <div class="wrap"><div class="eyebrow">// Открой защищённый канал</div><h2 class="section-title">Связь с <span class="glow">фиксером</span></h2><p class="section-lead">Есть вопрос по сборке или нужен редкий софт? Оставь сообщение — передадим его по внутреннему каналу.</p>
+  <div class="contacts-grid"><div><div class="map-panel"><div class="map-top"><span>NC // KABUKI DISTRICT</span><span>СЕКТОР 04</span></div><div class="map-pin">⌖</div><div class="map-bottom"><strong>НАЙТ-СИТИ / КАБУКИ</strong><span>Переулок Рэдклифф, Сектор 4</span></div></div><div class="contact-info"><div>⌖ Адрес: Найт-Сити, район Кабуки, переулок Рэдклифф, Сектор 4</div><div>✉ Telegram: <a href="https://t.me/" target="_blank" rel="noopener noreferrer">@KABUKI_NET (демо-ссылка)</a></div><div>⌁ Сеть: <a href="#contacts">secure://kabuki-net.local</a></div></div></div>
+   <form class="contact-form" id="contactForm"><h3>Связаться с фиксером</h3><p>Сообщение уйдёт в локальную демо-очередь. Для реальной отправки подключите сервер.</p><div class="field"><label for="name">Имя / позывной</label><input id="name" name="name" autocomplete="name" placeholder="Например, Ронин" required maxlength="80"></div><div class="field"><label for="netid">Сетевой ID</label><input id="netid" name="netid" placeholder="runner_2077" required maxlength="80"></div><div class="field"><label for="message">Сообщение</label><textarea id="message" name="message" placeholder="Опиши задачу..." required maxlength="1000"></textarea></div><button class="btn" type="submit">Передать сообщение ↗</button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div></form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><a class="logo" href="#home">KABUKI<span>_NET</span></a><p>© 2077 KABUKI_NET. Все каналы зашифрованы (в рамках демо).</p><div class="footer-mark">NO FUTURE // НЕ ДОВЕРЯЙ ICE // 浪人</div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const menuToggle = document.querySelector('#menuToggle');
+  const navLinks = document.querySelector('#navLinks');
+  const toast = document.querySelector('#toast');
+  let toastTimer;
+  let cart = [];
+  const showToast = message => {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  };
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '×' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }));
+
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(item => {
+      const active = item === tab;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    const filter = tab.dataset.filter;
+    let shown = 0;
+    document.querySelectorAll('.product-card').forEach(card => {
+      const visible = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !visible;
+      if (visible) shown++;
+    });
+    document.querySelector('#emptyState').style.display = shown ? 'none' : 'block';
+  }));
+
+  const updateCart = () => {
+    document.querySelector('#cartCount').textContent = cart.length;
+  };
+  document.querySelectorAll('.buy-btn').forEach(button => button.addEventListener('click', () => {
+    const card = button.closest('.product-card');
+    cart.push({name: card.dataset.name, price: Number(card.dataset.price)});
+    updateCart();
+    showToast(`Добавлено в корзину: ${card.dataset.name}`);
+    button.textContent = 'В корзине ✓';
+    setTimeout(() => button.textContent = 'Купить +', 1300);
+  }));
+  document.querySelector('#cartButton').addEventListener('click', () => {
+    if (!cart.length) return showToast('Корзина пока пуста. Выбери снаряжение в каталоге.');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    const names = cart.map(item => item.name).join(', ');
+    showToast(`В корзине: ${cart.length} шт. Итого ${total.toLocaleString('ru-RU')} ed. ${names}`);
+  });
+  document.querySelector('#profileButton').addEventListener('click', () => showToast('Профиль нетраннера: демо-режим. Авторизация пока не подключена.'));
+  document.querySelectorAll('.promo-buy').forEach(button => button.addEventListener('click', () => showToast('Оффер выбран. Для оформления заказа подключите платёжный модуль.')));
+
+  // Демонстрационные таймеры обратного отсчёта — каждый стартует при открытии страницы.
+  document.querySelectorAll('.countdown').forEach(timer => {
+    let remaining = Number(timer.dataset.hours || 1) * 3600 + 59 * 60 + 59;
+    const render = () => {
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const seconds = remaining % 60;
+      timer.querySelector('.hours').textContent = String(hours).padStart(2, '0');
+      timer.querySelector('.minutes').textContent = String(minutes).padStart(2, '0');
+      timer.querySelector('.seconds').textContent = String(seconds).padStart(2, '0');
+    };
+    render();
+    setInterval(() => { if (remaining > 0) remaining--; render(); }, 1000);
+  });
+
+  document.querySelector('#contactForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const name = form.elements.name.value.trim();
+    const netid = form.elements.netid.value.trim();
+    const message = form.elements.message.value.trim();
+    if (!name || !netid || !message) return;
+    document.querySelector('#formStatus').textContent = `Принято, ${name}. Сообщение сохранено только в демо-интерфейсе; серверная отправка не подключена.`;
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
